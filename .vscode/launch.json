@@ -1,0 +1,36 @@
+{
+  "configurations": [
+    {
+      "name": "Chrome Canvas",
+      "program": "lib/main.dart",
+      "cwd": "./",
+      "request": "launch",
+      "type": "dart",
+      "args": ["-d", "chrome", "--web-browser-flag", "--disable-web-security"]
+    },
+    {
+      "name": "Chrome Canvaskit",
+      "program": "lib/main.dart",
+      "cwd": "./",
+      "request": "launch",
+      "type": "dart",
+      "args": ["--web-renderer", "canvaskit", "-d", "chrome"]
+    },
+    {
+      "name": "MacOS Desktop App",
+      "program": "lib/main.dart",
+      "cwd": "./",
+      "request": "launch",
+      "type": "dart",
+      "args": ["-d", "macos"]
+    },
+    {
+      "name": "iPhone模拟器",
+      "program": "lib/main.dart",
+      "cwd": "./",
+      "request": "launch",
+      "type": "dart",
+      "args": ["-d", "macOS"]
+    }
+  ]
+}
