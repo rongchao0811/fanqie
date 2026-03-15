@@ -12,9 +12,11 @@ class NotificationHelper {
         AndroidInitializationSettings('@mipmap/ic_launcher');
     const DarwinInitializationSettings initializationSettingsIOS =
         DarwinInitializationSettings();
-    const InitializationSettings initializationSettings = InitializationSettings(
+    const InitializationSettings initializationSettings =
+        InitializationSettings(
       android: initializationSettingsAndroid,
       iOS: initializationSettingsIOS,
+      macOS: initializationSettingsIOS,
     );
     await _notificationsPlugin.initialize(initializationSettings);
   }
@@ -49,7 +51,8 @@ class NotificationHelper {
     required String body,
     required DateTime scheduledDateTime,
   }) async {
-    const AndroidNotificationDetails androidDetails = AndroidNotificationDetails(
+    const AndroidNotificationDetails androidDetails =
+        AndroidNotificationDetails(
       'your.channel.id',
       'your channel name',
       channelDescription: 'your channel description',
@@ -66,6 +69,7 @@ class NotificationHelper {
     const NotificationDetails platformDetails = NotificationDetails(
       android: androidDetails,
       iOS: iosDetails,
+      macOS: iosDetails,
     );
 
     await _notificationsPlugin.zonedSchedule(
