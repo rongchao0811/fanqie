@@ -12,8 +12,7 @@ class NotificationHelper {
         AndroidInitializationSettings('@mipmap/ic_launcher');
     const DarwinInitializationSettings initializationSettingsIOS =
         DarwinInitializationSettings();
-    const InitializationSettings initializationSettings =
-        InitializationSettings(
+    const InitializationSettings initializationSettings = InitializationSettings(
       android: initializationSettingsAndroid,
       iOS: initializationSettingsIOS,
     );
@@ -30,15 +29,12 @@ class NotificationHelper {
     final DateTime now = DateTime.now();
 
     if (talkTime.isBefore(now)) {
-      // 如果指定时间已经过去，不执行任何操作
       print('指定时间已过，不推送通知');
       return;
     }
 
-    // 取消之前的通知（如果有）
     await _notificationsPlugin.cancel(1);
 
-    // 推送新的通知
     await schedule(
       id: 1,
       title: title,
@@ -53,8 +49,7 @@ class NotificationHelper {
     required String body,
     required DateTime scheduledDateTime,
   }) async {
-    const AndroidNotificationDetails androidDetails =
-        AndroidNotificationDetails(
+    const AndroidNotificationDetails androidDetails = AndroidNotificationDetails(
       'your.channel.id',
       'your channel name',
       channelDescription: 'your channel description',
@@ -79,7 +74,7 @@ class NotificationHelper {
       body,
       tz.TZDateTime.from(scheduledDateTime, tz.local),
       platformDetails,
-      androidAllowWhileIdle: true,
+      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
       uiLocalNotificationDateInterpretation:
           UILocalNotificationDateInterpretation.absoluteTime,
     );
